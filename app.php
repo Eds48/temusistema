@@ -110,7 +110,7 @@ function page_start($title) {
 
 function page_end() {
     ?>
-        <footer>Temų pasirinkimo sistema · IT projekto prototipas</footer>
+        <footer>Temų pasirinkimo sistema</footer>
     </main>
 </body>
 </html>
