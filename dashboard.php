@@ -98,6 +98,11 @@ if ($isAdmin && in_array($view, ['create', 'topics'], true)) {
     $selectedSupervisor = input('supervisor');
 }
 
+if ($view == 'create' && $isStudent){
+    $sql = "SELECT COUNT(*) fk_siulytojo_id FROM tema WHERE fk_siulytojo_id = ?";
+    $siulymai = query($sql, [$userId])->fetchColumn();
+}
+
 if ($view === 'users') {
     $accounts = query('SELECT id_Naudotojas, vardas, pavarde, el_pastas, role FROM naudotojas ORDER BY id_Naudotojas')->fetchAll();
 }
@@ -322,8 +327,12 @@ page_start('Mano aplinka');
                     <?php endforeach; ?>
                 </select>
             <?php endif; ?>
-
             <button type="submit"><?= $isAdmin ? 'Pridėti temą' : 'Pateikti pasiūlymą' ?></button>
+                        <?php if ($isStudent): ?>
+                            <br><br>
+                            <p>Pasiūlytų temų skaičius: <?= e($siulymai) ?> <p>
+                        <?php endif; ?>
+
         </form>
     </section>
 
